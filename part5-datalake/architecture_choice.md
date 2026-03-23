@@ -1,0 +1,9 @@
+## Architecture Recommendation
+
+For a fast-growing food delivery startup managing diverse data types like GPS logs, text reviews, payment transactions, and images, I recommend a Data Lakehouse architecture. This modern approach combines the flexibility of a Data Lake with the management and performance of a Data Warehouse.
+
+1. Support for Diverse Data Types: A food delivery startup generates a mix of structured data (payment transactions), semi-structured data (GPS logs and JSON reviews), and unstructured data (restaurant menu images). A Data Lakehouse can store all these formats in their native state within a single repository, whereas a traditional Data Warehouse would struggle to ingest and process binary image files or high-frequency GPS streams.
+
+2. ACID Transactions and Data Reliability: Payment transactions require strict ACID (Atomicity, Consistency, Isolation, Durability) guarantees to ensure financial accuracy. Unlike a standard Data Lake, which can suffer from data corruption during concurrent writes, a Lakehouse uses a metadata layer (like Delta Lake or Iceberg) to provide transactional integrity. This ensures that analytical queries never read "dirty" or partial data during high-traffic periods.
+
+3. Unified BI and Machine Learning: The startup needs both traditional BI (e.g., daily revenue reports) and advanced AI (e.g., predicting delivery times via GPS data or sentiment analysis on reviews). A Lakehouse eliminates the "data silo" problem by allowing analysts to run high-performance SQL queries for business reporting while simultaneously giving data scientists direct access to the same raw data for training machine learning models. This unified governance reduces ETL complexity and accelerates the deployment of data-driven features.
